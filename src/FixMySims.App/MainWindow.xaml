@@ -1,0 +1,66 @@
+﻿<Window x:Class="FixMySims.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FixMySims.App"
+        xmlns:vm="clr-namespace:FixMySims.App.ViewModels"
+        d:DataContext="{d:DesignInstance Type=vm:MainWindowViewModel}"
+        mc:Ignorable="d"
+        Title="FixMySims - Mod Diagnostic Tool" Height="600" Width="900">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </Window.Resources>
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header / Folder Selection -->
+        <GroupBox Header="Mods Folder" Grid.Row="0" Margin="0,0,0,10">
+            <Grid Margin="5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox Text="{Binding ModsFolderPath}" VerticalContentAlignment="Center" Margin="0,0,5,0"/>
+                <Button Content="..." Grid.Column="1" Width="30" Margin="0,0,5,0"/>
+                <CheckBox Content="Safe Mode" IsChecked="{Binding IsSafeMode}" Grid.Column="2" VerticalAlignment="Center" Margin="5,0,5,0"/>
+                <Button Content="Scan Now" Command="{Binding ScanCommand}" Grid.Column="3" Padding="10,2"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Actions -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+             <Button Content="Find Duplicates" Command="{Binding FindDuplicatesCommand}" Margin="0,0,10,0" Padding="10,5"/>
+             <Button Content="Fix Depth Issues" Command="{Binding FixDepthCommand}" Margin="0,0,10,0" Padding="10,5"/>
+             <Button Content="Clean Cache" Command="{Binding CleanCacheCommand}" Margin="0,0,10,0" Padding="10,5"/>
+        </StackPanel>
+
+        <!-- Results List -->
+        <DataGrid Grid.Row="2" ItemsSource="{Binding Files}" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="200"/>
+                <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="80"/>
+                <DataGridTextColumn Header="Size" Binding="{Binding Size}" Width="80"/>
+                <DataGridTextColumn Header="Path" Binding="{Binding Path}" Width="*"/>
+                <DataGridCheckBoxColumn Header="Safe Depth?" Binding="{Binding IsInAllowedDepth}" Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Status Bar -->
+        <StatusBar Grid.Row="3" Margin="0,10,0,0">
+            <StatusBarItem>
+                <TextBlock Text="{Binding StatusMessage}"/>
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <ProgressBar IsIndeterminate="{Binding IsBusy}" Width="100" Height="15" Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>
