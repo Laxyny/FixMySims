@@ -29,7 +29,7 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <TextBox Text="{Binding ModsFolderPath}" VerticalContentAlignment="Center" Margin="0,0,5,0"/>
-                <Button Content="..." Grid.Column="1" Width="30" Margin="0,0,5,0"/>
+                <Button Content="..." Command="{Binding BrowseFolderCommand}" Grid.Column="1" Width="30" Margin="0,0,5,0"/>
                 <CheckBox Content="Safe Mode" IsChecked="{Binding IsSafeMode}" Grid.Column="2" VerticalAlignment="Center" Margin="5,0,5,0"/>
                 <Button Content="Scan Now" Command="{Binding ScanCommand}" Grid.Column="3" Padding="10,2"/>
             </Grid>

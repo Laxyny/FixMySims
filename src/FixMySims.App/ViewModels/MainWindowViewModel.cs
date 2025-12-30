@@ -8,6 +8,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FixMySims.Core.Interfaces;
 using FixMySims.Core.Models;
+using Microsoft.Win32;
 
 namespace FixMySims.App.ViewModels;
 
@@ -52,6 +53,21 @@ public partial class MainWindowViewModel : ObservableObject
             
         StatusMessage = "Ready";
         IsSafeMode = true; // Default to Safe Mode
+    }
+
+    [RelayCommand]
+    private void BrowseFolder()
+    {
+        var dialog = new OpenFolderDialog
+        {
+            Title = "Select Sims 4 Mods Folder",
+            InitialDirectory = Directory.Exists(ModsFolderPath) ? ModsFolderPath : Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)
+        };
+
+        if (dialog.ShowDialog() == true)
+        {
+            ModsFolderPath = dialog.FolderName;
+        }
     }
 
     [RelayCommand]
